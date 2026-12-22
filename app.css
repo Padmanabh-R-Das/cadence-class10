@@ -63,3 +63,4 @@ svg text{font:600 12px Mukta,system-ui,sans-serif;fill:var(--t2)}form.row .bt{fl
 .bt:not(.nb .bt):hover{border-color:var(--t3)}.ov{align-items:center}.sh{border-radius:22px;max-width:640px;padding:20px 26px 26px}}
 @media(prefers-reduced-motion:no-preference){.sh{animation:up .18s ease-out}.tk.on i{animation:pop .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}@keyframes pop{40%{transform:scale(1.22)}}}
 .sh h3{color:var(--t1);font-size:18px;padding:6px 0 0;margin-bottom:-4px}
+a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none}
