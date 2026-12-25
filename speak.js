@@ -13,7 +13,7 @@
   // short pieces: long ones are cut off by some phones
   const pieces = (t) => (t.match(/[^.!?।]+[.!?।]*\s*/g) || [t]).flatMap((p) => p.length < 200 ? [p] : p.match(/.{1,180}(?:[\s,;]|$)/g) || [p]).map((p) => p.trim()).filter((p) => /[\p{L}\p{N}]/u.test(p));
   const hindi = (t) => (t.match(/[\u0900-\u097f]/g) || []).length > t.length * .25;
-  const RANK = [/natural|neural/i, /en[-_]IN/i, /Google UK English Female/i, /^Google/i];
+  const RANK = [/natural|neural/i, /^(?!Microsoft).*en[-_]IN/i, /Google UK English Female/i, /^Google/i, /en[-_]IN/i];
   const voices = (hi) => { const S = synth(); return S ? S.getVoices().filter((v) => hi ? /^hi/i.test(v.lang) : /^en/i.test(v.lang)) : []; };
   const best = (hi, name) => { const V = voices(hi); return V.find((v) => v.name === name) || RANK.map((r) => V.find((v) => r.test(v.name + " " + v.lang))).find(Boolean) || V[0] || null; };
   // one reader at a time. on(state) is called with ready, starting, speaking, paused, done or novoice
