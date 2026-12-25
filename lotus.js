@@ -13,7 +13,7 @@
   const put = (e, html) => { e.innerHTML = html; return e; };
 
   // ── the mark: the C of the big Cadence, seven days of the week, each block grown into a petal. Today is lit
-  const MARK = petal(20, 79, 42, 142, 222);
+  const MARK = petal(25, 78, 51, 142, 222);
   const mark = (o) => { o = o || {}; const id = o.id || "m", k = o.scale || 1; let x = ""; for (let i = 1; i < 8; i++) x += `<path d="${MARK}" transform="rotate(${90 - i * 45})" fill="url(#${id}${i === 1 ? "s" : "p"})"/>`; const G = (n, a, b, c) => `<linearGradient id="${id}${n}" gradientUnits="userSpaceOnUse" x1="0" y1="-76" x2="0" y2="-222"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
     return `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15565c"/><stop offset="1" stop-color="#0a2f38"/></linearGradient>${G("p", "#ec9db1", "#fadcdf", "#fff8f1")}${G("s", "#f0912b", "#ffbf4a", "#ffe39a")}</defs>${o.bare ? "" : `<rect width="512" height="512" rx="${o.rx == null ? 112 : o.rx}" fill="url(#${id}b)"/>`}<g transform="translate(${256 + 9 * k} 256) scale(${k})">${x}</g>`; };
   const logo = (o) => svg("0 0 512 512", mark(o), 'aria-hidden="true"');
@@ -87,7 +87,7 @@
       if (e.dataset.k !== key) { e.dataset.k = key; put(e, '<div class="tin">' + svg(`${-W} ${-H - 8} ${W * 2} ${H + 16}`, `<defs><linearGradient id="g${i}" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="var(--c)"/><stop offset="1" stop-color="var(--l)"/></linearGradient></defs><path class="sd l" d="${side}"/><path class="sd r" d="${side}"/><path class="mi" d="${mid}" fill="url(#g${i})"/><path class="seam" d="M0 ${F(-H * .88)}V${F(-H * .5)}M${F(-W * .13)} ${F(-H * .74)}Q${F(-W * .21)} ${F(-H * .62)} ${F(-W * .2)} ${F(-H * .5)}M${F(W * .13)} ${F(-H * .74)}Q${F(W * .21)} ${F(-H * .62)} ${F(W * .2)} ${F(-H * .5)}"/><g class="st">${[-32, -16, 0, 16, 32].map((d) => { const [u, v] = at(0, H * .6, d); return `<path d="M0 ${F(-H * .5)}L${u} ${F(v - H * .06)}"/><circle cx="${u}" cy="${F(v - H * .06)}" r="2.6"/>`; }).join("")}</g><text y="${F(-H * .24)}" text-anchor="middle"></text>`, `width="${W * 2}" height="${H + 16}" style="left:${-W}px;top:${-H - 8}px" overflow="visible"`) + "</div>" + (y.timed ? svg("0 0 1 1", `<path d="${arc(0, R - 10, -a + .3, a - .3)}" transform="translate(0 ${R})" class="ln"/>`, 'width="1" height="1" style="left:0;top:0" overflow="visible"') : "")); e.querySelector("text").textContent = y.short; }
       const gap = Math.min(i ? y.c - L[i - 1].c : 99, i < L.length - 1 ? L[i + 1].c - y.c : 99) * DEG, room = rad(gap) * (R + H * .6) - W * .62; // an open flower keeps out of its neighbour's way
       e.style.setProperty("--sp", F(Math.max(22, Math.min(47, room / H * 57 + 6))) + "deg");
-      e.className = "tpet" + (y.cls || "") + (y.done ? " open" : "") + (y.shown ? " shown" : "") + (y.timed ? "" : " free"); e.dataset.i = y.id; e.style.transform = `rotate(${F(y.c * DEG)}deg) translateY(${-R}px)`; kids.set(y.id, e); return e;
+      e.className = "tpet" + (y.cls || "") + (y.done ? " open" : "") + (y.shown ? " shown" : "") + (y.timed ? "" : " free"); e.dataset.p = y.id; e.style.transform = `rotate(${F(y.c * DEG)}deg) translateY(${-R}px)`; kids.set(y.id, e); return e;
     }
     function lay() {
       ground(); const { R, H, W } = dim; L = seats(o.items(), now, (W + 5) / (R + H * .42) * 180 / Math.PI); const ids = new Set(L.map((x) => x.id)); for (const [k, e] of kids) if (!ids.has(k)) { e.remove(); kids.delete(k); } L.forEach(face);
