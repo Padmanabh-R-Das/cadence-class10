@@ -6,7 +6,7 @@
   // {i, s:[one script per step], t} from a link, or plain text cut into short parts
   function parse(x) {
     x = String(x || ""); let o = null; try { o = JSON.parse(x); } catch (e) {}
-    if (o && !Array.isArray(o) && Array.isArray(o.s)) { const s = o.s.map(clean).filter(Boolean).slice(0, 80).map((t) => t.slice(0, 3000)); return s.length ? { s, i: Math.max(0, Math.min(s.length - 1, +o.i || 0)), t: clean(o.t).slice(0, 80), steps: true } : null; }
+    if (o && !Array.isArray(o) && Array.isArray(o.s)) { const s = o.s.map((x) => typeof x === "string" ? x : Object.values(x || {}).filter((v) => typeof v === "string").sort((a, b) => b.length - a.length)[0] || "").map(clean).filter(Boolean).slice(0, 80).map((t) => t.slice(0, 3000)); return s.length ? { s, i: Math.max(0, Math.min(s.length - 1, +o.i || 0)), t: clean(o.t).slice(0, 80), steps: true } : null; }
     const s = []; clean(x).slice(0, 30000).split(/\n+/).map((l) => l.trim()).filter((l) => /[\p{L}\p{N}]/u.test(l)).forEach((l) => { const c = s[s.length - 1]; if (c && c.length + l.length < 260) s[s.length - 1] = c + (/[.!?।:;,]$/.test(c) ? " " : ". ") + l; else s.push(l); });
     return s.length ? { s, i: 0, t: "", steps: false } : null;
   }
