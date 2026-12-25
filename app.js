@@ -341,6 +341,7 @@
   addEventListener("focus", cameBack);
   addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { const o = good(e.newValue); if (o && o.at > (S.at || 0)) { S = fix(o); B = null; draw(); } } });
   if (location.protocol.startsWith("http") && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (window.CADSYNC && window.CADSYNC.back(location.hash)) history.replaceState(null, "", location.pathname);
   const FAM = /[#&]family=([a-z0-9-]+)/i.exec(location.hash); if (FAM && window.CADSYNC) { window.CADSYNC.join(FAM[1]); history.replaceState(null, "", location.pathname); }
   load().then(() => { draw(); arrivals(); if (window.CADSYNC) window.CADSYNC.init({ privacy: "privacy.html", lib: window.__lib, changedAt: () => S.at, read: share, has: (d) => !!(d.plan && d.plan.ready), write: take, done: () => { look(); draw(); }, after: () => draw() }); });
   window.__cad = { get S() { return S; }, plan, ask, fill, ctx };
