@@ -72,3 +72,8 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
 .sh h3,.card h3{margin:6px 0 0}
 
 .say{font-size:1.18rem;line-height:1.6;max-height:38vh;overflow:auto;padding:14px 16px;border-radius:14px;background:var(--s2,rgba(127,127,127,.12));overflow-wrap:anywhere}
+/* the clock of the task that is running, and the list of what moved */
+.nb .clk{display:grid;gap:2px;margin:0;color:#fff}.nb .clk b{font:700 30px/1.1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}.nb .clk small{font-size:15px;opacity:.92}
+.mv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--b)}.mv>span{display:grid;gap:2px;min-width:0}.mv .bt{flex:none}
+.nb .lab .wy{font-weight:600;color:var(--c);border-top:1.5px solid #cfd3df;padding-top:8px;margin-top:2px}
+.cq{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--b)}.cq .row{margin-top:4px}
