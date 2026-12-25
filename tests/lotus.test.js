@@ -1,0 +1,18 @@
+// The drawing of the day: where the petals stand, words on the sky, and the files a phone keeps for working offline.
+// Run: node tests/lotus.test.js
+const fs = require("fs"), path = require("path"), L = require("../lotus.js"), root = path.join(__dirname, ".."); let bad = 0; const ok = (n, c, x) => { if (!c) { bad++; console.log("BAD", n, x === undefined ? "" : x); } };
+// petals: never closer than one petal, never in another order than their hours, nothing lost
+let seed = 7; const rnd = (n) => (seed = (seed * 16807) % 2147483647) % n;
+for (let t = 0; t < 4000; t++) {
+  let at = 300; const list = [...Array(rnd(9))].map((_, i) => { const min = [15, 20, 25, 45, 60, 180][rnd(6)], free = rnd(5) === 0; at += 5 + rnd(90); const o = { id: i, a: free ? null : at, min, done: rnd(3) === 0, lead: rnd(12) === 0 }; if (!free) at += min; return o; }), now = 300 + rnd(1000), S = L.seats(list, now, 12);
+  ok("all are there", S.length === list.length && S.every((x) => isFinite(x.c)), JSON.stringify(list)); for (let i = 1; i < S.length; i++) ok("no petal on another", (S[i].c - S[i - 1].c) * .5 >= 11.99, S.map((x) => x.c)); const h = S.filter((x) => x.a != null); for (let i = 1; i < h.length; i++) ok("in the order of their hours", h[i].a >= h[i - 1].a, h.map((x) => x.a));
+  const e = Math.max(...h.map((x) => x.a), -1); S.filter((x) => x.a == null && !x.done && !x.lead).forEach((x) => h.length && ok("a task without an hour comes after the last one that has one", S.indexOf(x) > S.findIndex((y) => y.a === e)));
+}
+// words on the sky and on the pages, at every hour, in both looks
+const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(parseInt(c.slice(1, 3), 16)) + .7152 * f(parseInt(c.slice(3, 5), 16)) + .0722 * f(parseInt(c.slice(5, 7), 16)); }, ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const css = fs.readFileSync(path.join(root, "app.css"), "utf8"), full = (c) => c.length === 4 ? "#" + [...c.slice(1)].map((x) => x + x).join("") : c, vars = (re) => Object.fromEntries([...css.match(re)[1].matchAll(/--([\w]+):(#[0-9a-f]{3,6})/gi)].map((m) => [m[1], full(m[2])])), look = { dark: vars(/:root\{([^}]*)\}/), light: vars(/:root\[data-theme=light\]\{([^}]*)\}/) };
+for (const k of ["dark", "light"]) { const V = look[k]; for (let m = 0; m < 1440; m += 10) for (const s of L.skyAt(m, k === "dark")) { ok(k + " words on the sky", ratio(V.sk, s) >= 4.5, [m, s]); ok(k + " quiet words on the sky", ratio(V.sk2, s) >= 4.5, [m, s, ratio(V.sk2, s).toFixed(2)]); } for (const w of ["t1", "t2", "t3", "ac", "blue", "green", "purple", "pink", "red"]) for (const g of ["s1", "s2"]) ok(k + " " + w + " on " + g, ratio(V[w], V[g]) >= 4.5, ratio(V[w], V[g]).toFixed(2)); ok(k + " button", ratio(V.of, V.fi) >= 4.5 && ratio(V.of, V.fi2) >= 4.5); }
+// every file of the page is kept for offline use, and nothing comes from elsewhere
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8"), sw = fs.readFileSync(path.join(root, "sw.js"), "utf8"); [...html.matchAll(/(?:src|href)="([^"]+)"/g)].forEach(([, f]) => { ok("own file", !/^https?:/.test(f), f); ok("kept offline", sw.includes('"' + f + '"'), f); }); JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8")).icons.forEach((i) => ok("icon is there", fs.existsSync(path.join(root, i.src)), i.src));
+[...sw.match(/FILES = \[([^\]]+)\]/)[1].matchAll(/"([^"]+)"/g)].forEach(([, f]) => ok("file is there", f === "./" || fs.existsSync(path.join(root, f)), f));
+console.log(bad ? bad + " problems" : "all good"); process.exit(bad ? 1 : 0);

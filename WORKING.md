@@ -23,6 +23,8 @@ More than one session edits this repository, sometimes in the same hour. The app
 | `ai.js` | Reads the CADENCE commands that come back from an AI |
 | `speak.js` | Reads a lesson aloud |
 | `sync.js`, `src/account.js`, `account.js` | One plan on every device |
+| `lotus.js` | Everything drawn: petals, wheel, clock face, mark, small flowers, sky, sounds, first look around. Knows nothing of the plan |
+| `day.js` | Today as a flower: the wheel, the clock it turns into, the small clock, the window on top, the bar above every page. `app.js` gives it helpers once and calls `G.draw()` after every change |
 | `app.js`, `app.css` | The screens. Everything above can be drawn by another design |
 
 ## What must stay when the screens are redesigned or the brain is replaced
@@ -31,6 +33,8 @@ More than one session edits this repository, sometimes in the same hour. The app
 - **Questions after a task.** `quiz()` and `shown()` in `app.js`: what the student can do decides, not the minutes. What went wrong lands in `S.mist`, and `steps.js` puts it into the next message for the AI.
 - **Marks that arrive finish their task.** `closes()` in `app.js`: a `score` or `result` from an AI page ticks the practice, test or paper it came from.
 - **Links that come in:** `#do/` commands, `#say=` words to read aloud, `#gem=ID` or `#gem=ID&as=EMAIL` the student's own Gem.
+- **The wheel tells the truth.** A petal stands at the hour the plan gave it. A task without an hour stands after the others and says "After this". A finished task is an open flower. On the clock each petal is a step of `stepsOf(it)`: half open from `S.ticks`, fully open from the answers in `S.run.got`, which `tick()` then uses instead of asking again.
+- **Every size and both looks.** 320 to 1440 wide, text from 15px, targets from 46px, contrast from 4.5 at every hour of the sky (`node tests/lotus.test.js`).
 - **Plain speech.** The student never has to know a command word.
 - **Works without an AI, without an account and without internet.**
 
