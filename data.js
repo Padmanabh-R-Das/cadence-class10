@@ -32,8 +32,10 @@
       },
       outBy: { B: ["बिहारी के दोहे", "मधुर-मधुर मेरे दीपक जल", "मगरमच्छ"], A: ["देव: सवैया, कवित्त", "छाया मत छूना", "कन्यादान", "स्त्री-शिक्षा के विरोधी कुतर्कों का खंडन", "मानवीय करुणा की दिव्य चमक", "जॉर्ज पंचम की नाक", "एही ठैयाँ झुलनी हेरानी हो रामा!"] } },
   };
-  // a sixth subject has no built-in chapter list: she pastes her own, or it is planned as one whole
-  const EXTRA = { it: ["Information Technology", "2027-02-24", "402"], ai: ["Artificial Intelligence", "2027-02-24", "417"], cap: ["Computer Applications", "2027-02-24", "165"], sa: ["Sanskrit", "2027-03-01", "122"], mr: ["Marathi", "2027-03-04", "009"], gu: ["Gujarati", "2027-03-04", "010"], hs: ["Home Science", "2027-02-19", "064"], pa: ["Painting", "2027-02-16", "049"], ot: ["Another subject", "", ""] };
+  // Information Technology (402): units and marks from CBSE's 2026-27 curriculum, theory paper out of 50
+  const IT = [c("it1", 1, "Digital Documentation (Writer)", 8, { part: "Subject skills" }), c("it2", 2, "Electronic Spreadsheet (Calc)", 10, { part: "Subject skills" }), c("it3", 3, "Database Management System (Base)", 12, { part: "Subject skills" }), c("it4", 4, "Healthy, Safe and Secure Working Environment", 10, { part: "Subject skills" }), c("it5", 1, "Communication Skills-II", 2, { part: "Employability skills" }), c("it6", 2, "Self-Management Skills-II", 3, { part: "Employability skills" }), c("it7", 3, "ICT Skills-II", 1, { part: "Employability skills" }), c("it8", 4, "Entrepreneurial Skills-II", 3, { part: "Employability skills" }), c("it9", 5, "Green Skills-II", 1, { part: "Employability skills" })];
+  // another sixth subject has no built-in chapter list: she pastes her own, or it is planned as one whole
+  const EXTRA = { it: ["Information Technology", "2027-02-24", "402", IT], ai: ["Artificial Intelligence", "2027-02-24", "417"], cap: ["Computer Applications", "2027-02-24", "165"], sa: ["Sanskrit", "2027-03-01", "122"], mr: ["Marathi", "2027-03-04", "009"], gu: ["Gujarati", "2027-03-04", "010"], hs: ["Home Science", "2027-02-19", "064"], pa: ["Painting", "2027-02-16", "049"], ot: ["Another subject", "", ""] };
   g.CAD_DATA = { SUB, EXTRA, ORDER: ["ma", "sc", "ss", "en", "hi"], SHEET: "https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf", SQP: "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html" };
   if (typeof module !== "undefined") module.exports = g.CAD_DATA;
 })(typeof window !== "undefined" ? window : globalThis);

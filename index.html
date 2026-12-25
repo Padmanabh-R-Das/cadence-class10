@@ -7,7 +7,7 @@
 <meta name="description" content="A study planner for the CBSE Class 10 boards. It works offline, keeps everything on your phone, and works with any AI.">
 <meta name="theme-color" content="#10131d">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://*.googleapis.com; frame-src https://*.firebaseapp.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -19,10 +19,10 @@
 <div id="app"><p style="padding:40vh 20px;text-align:center">Opening Cadence…</p></div>
 <noscript><p style="padding:20px">Cadence needs JavaScript turned on.</p></noscript>
 <script src="data.js"></script>
+<script src="detail.js"></script>
 <script src="plan.js"></script>
 <script src="kit.js"></script>
 <script src="ai.js"></script>
-<script src="sync-config.js"></script>
 <script src="sync.js"></script>
 <script src="app.js"></script>
 </body>

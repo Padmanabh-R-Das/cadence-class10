@@ -64,3 +64,9 @@ svg text{font:600 12px Mukta,system-ui,sans-serif;fill:var(--t2)}form.row .bt{fl
 @media(prefers-reduced-motion:no-preference){.sh{animation:up .18s ease-out}.tk.on i{animation:pop .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}@keyframes pop{40%{transform:scale(1.22)}}}
 .sh h3{color:var(--t1);font-size:18px;padding:6px 0 0;margin-bottom:-4px}
 a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* what a task covers, the steps on the main card, and the whole-picture bar */
+.tp{display:block;font-size:14.5px;line-height:1.4;color:var(--t2);text-wrap:pretty}.it.dn .tp{display:none}.it{align-items:start}.it .tk{margin-top:2px}
+.nb .do{color:#fff;padding-left:24px;gap:7px;font-size:16px}.nb .do li::marker{font-weight:700}.nb .lab p{font-size:15.5px;line-height:1.42;text-wrap:pretty}
+.seg{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--s3)}.seg i{display:block}.key{display:flex;flex-wrap:wrap;gap:4px 16px}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:3px}
+.sh h3,.card h3{margin:6px 0 0}
