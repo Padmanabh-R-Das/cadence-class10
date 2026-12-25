@@ -1,0 +1,41 @@
+# Working on this app together
+
+More than one session edits this repository, sometimes in the same hour. The app that students get is the sum of all of it, so nobody's work may replace anybody else's. Read this before the first edit.
+
+## Every time
+
+1. `git pull --rebase` before you start **and** right before you push. Never force-push, never copy a whole older file over a newer one. If two edits touch one line, keep what both of them do.
+2. Put a new feature into its own file, and hook it into `app.js` with as few lines as possible. Commit small.
+3. A new file goes into `index.html` **and** into `FILES` in `sw.js`. Raise the number in `V` in `sw.js` with every release, or phones keep the old version.
+4. Run every test in `tests/` (`node tests/plan.test.js` takes a few minutes, the others seconds).
+5. Never commit names, addresses, phone numbers, account emails, school details, family codes or keys. This repository is public.
+6. Say in the commit message what the student gets, and add a line under "What must stay" when you add something.
+
+## Who makes what
+
+| File | What it holds |
+| --- | --- |
+| `data.js`, `detail.js` | Syllabus, exam dates, topics, NCERT exercises, what CBSE's sample paper asks |
+| `plan.js` | The brain: which task on which day. No text of the screen, no DOM |
+| `steps.js` | The steps that finish one task, and the message for the AI. No DOM |
+| `check.js`, `q/` | Quick questions that show what stayed after a task |
+| `kit.js` | The AI prompts and the text of the Board Prep Gem |
+| `ai.js` | Reads the CADENCE commands that come back from an AI |
+| `speak.js` | Reads a lesson aloud |
+| `sync.js`, `src/account.js`, `account.js` | One plan on every device |
+| `app.js`, `app.css` | The screens. Everything above can be drawn by another design |
+
+## What must stay when the screens are redesigned or the brain is replaced
+
+- **Steps on every task.** `stepsOf(it)` gives the list, `stepsDrop(it)` draws it as a drop-down, `stepsBox(it)` inside a sheet. Ticks live in `S.ticks[task id][step id]` and sync like the rest. The step in the AI copies `say` and opens the student's own Gem (`ai()[1]`), and offers the full prompt (`wholeMsg`) when no Gem is set up. A new kind of task (a new `stage` in `plan.js`) needs its steps in `steps.js`; the test fails until it has them.
+- **Questions after a task.** `quiz()` and `shown()` in `app.js`: what the student can do decides, not the minutes. What went wrong lands in `S.mist`, and `steps.js` puts it into the next message for the AI.
+- **Marks that arrive finish their task.** `closes()` in `app.js`: a `score` or `result` from an AI page ticks the practice, test or paper it came from.
+- **Links that come in:** `#do/` commands, `#say=` words to read aloud, `#gem=ID` or `#gem=ID&as=EMAIL` the student's own Gem.
+- **Plain speech.** The student never has to know a command word.
+- **Works without an AI, without an account and without internet.**
+
+## Facts found by testing (25 Dec 2026)
+
+- Gemini has no link that types a message in: `?q=`, `?prompt=`, `?query=`, `?text=` and `prompt_text` were all ignored, in a Gem and in a normal chat. So: copy, open, paste. ChatGPT and Claude do take `?q=`.
+- A Gem link needs `?authuser=EMAIL` when a browser is signed in to several Google accounts, or it opens in the wrong one.
+- Pages inside Gemini's Canvas have no voice. They hand their words to `#say=`.
