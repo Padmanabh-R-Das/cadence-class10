@@ -70,7 +70,8 @@
   function Wheel(o) {
     const D = document, mk = (c, p) => { const e = D.createElement("div"); e.className = c; if (p) p.append(e); return e; };
     const el = mk("wheel"), turnEl = mk("turn", el), back = mk("back", turnEl), kids = new Map(), bead = mk("bead", turnEl);
-    el.tabIndex = 0; el.setAttribute("role", "slider"); el.setAttribute("aria-label", "Your day. Turn it with the arrow keys"); put(bead, svg("-30 -30 60 60", '<circle r="15" class="b1"/><circle r="9" class="b2"/>', 'width="60" height="60" aria-hidden="true"'));
+    const grip = o.grip || el; grip.tabIndex = 0; grip.setAttribute("role", "slider"); grip.setAttribute("aria-label", "Your day. Turn it with the arrow keys"); // the keys hold the petal at the top: focusing the whole wheel would make the page jump
+    put(bead, svg("-30 -30 60 60", '<circle r="15" class="b1"/><circle r="9" class="b2"/>', 'width="60" height="60" aria-hidden="true"'));
     let L = [], B = [], dim = { R: 320, H: 76, W: 64 }, m = 0, want = 0, raf = 0, tm = 0, top = -1, home = "", now = 0, follow = true, held = false, drawn = "", started = false, quarter = 0, rest = 0;
     const idx = (id) => L.findIndex((x) => x.id === id), near = (x) => { let b = -1, d = 1e9; L.forEach((y, i) => { const e = Math.abs(y.c - x); if (e < d) { d = e; b = i; } }); return b; };
     function ground() { // the pale petals, one for every half hour, and the heart of the flower with the hours on it
@@ -99,7 +100,7 @@
       turnEl.style.transform = `rotate(${F(-m * DEG)}deg)`; const n = near(m);
       L.forEach((y, i) => { const e = kids.get(y.id); e.classList.toggle("up", i === n); e.classList.toggle("far", Math.abs(y.c - m) > 318); }); B.forEach((e) => e.classList.toggle("far", Math.abs(e.dataset.c - m) > 300)); bead.classList.toggle("far", Math.abs(now - m) > 300);
       const q = Math.round(m / 15); if (n !== top) { if (started && top >= 0 && (held || !follow)) sound.tick(true); top = n; quarter = q; if (o.turned) o.turned(L[n] || null, L[n] && L[n].id === home); } else if (q !== quarter) { quarter = q; if (started && (held || !follow)) sound.tick(false); }
-      el.setAttribute("aria-valuemin", 0); el.setAttribute("aria-valuemax", Math.max(0, L.length - 1)); el.setAttribute("aria-valuenow", Math.max(0, n)); el.setAttribute("aria-valuetext", o.say(L[n] || null));
+      grip.setAttribute("aria-valuemin", 0); grip.setAttribute("aria-valuemax", Math.max(0, L.length - 1)); grip.setAttribute("aria-valuenow", Math.max(0, n)); grip.setAttribute("aria-valuetext", o.say(L[n] || null));
     }
     function run(t) { raf = 0; const dt = Math.min(64, t - tm || 16); tm = t; const d = want - m; m = Math.abs(d) < .25 || calm() ? want : m + d * (1 - Math.exp(-dt / 62)); show(); if (m !== want) raf = requestAnimationFrame(run); else { el.classList.remove("going"); if (!held && o.rested) o.rested(L[top] || null, m); } }
     const go = () => { if (!raf) { tm = performance.now(); el.classList.add("going"); raf = requestAnimationFrame(run); } };
@@ -122,7 +123,7 @@
       };
       stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up); stage.addEventListener("click", (e) => { if (took) { took = false; e.preventDefault(); e.stopPropagation(); } }, true);
       stage.addEventListener("wheel", (e) => { if (e.ctrlKey || !o.live()) return; const side = Math.abs(e.deltaX) > Math.abs(e.deltaY), r = polar(e)[0]; if (!side && !(r > dim.R - 40 && r < dim.R + dim.H * 1.3)) return; e.preventDefault(); if (e.timeStamp - rest > 320) sum = 0; rest = e.timeStamp; sum += (side ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1); if (Math.abs(sum) >= 60) { if (o.taken) o.taken(); step(sum > 0 ? 1 : -1); sum = 0; } }, { passive: false });
-      el.addEventListener("keydown", (e) => { const n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (n) { e.preventDefault(); step(n); } else if (e.key === "Home") { e.preventDefault(); goTo(idx(home)); } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (L[top]) o.open(L[top].id); } });
+      grip.addEventListener("keydown", (e) => { const n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (n) { e.preventDefault(); step(n); } else if (e.key === "Home") { e.preventDefault(); goTo(idx(home)); } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (L[top]) o.open(L[top].id); } });
     }
     return { el, hands, step, get top() { return L[top] || null; }, get home() { return follow; }, get list() { return L; }, get at() { return m; }, get dim() { return dim; },
       toHome() { const i = idx(home); if (i >= 0) goTo(i); }, to(id) { const i = idx(id); if (i >= 0) goTo(i); }, clear() { follow = true; top = -1; started = false; },

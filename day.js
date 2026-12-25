@@ -12,8 +12,8 @@
     const { h, bt, P, C3 } = A, S = () => A.S(), $ = (q, r) => (r || document).querySelector(q);
     let big = true, first = true, ctx = null, shownId = "", boxKey = "", box = null, pip = null, wasOn = false, tagT = 0;
     const face = L.Face(), mface = L.Face(true), sky = h("div", { class: "sky", "aria-hidden": "true" }), bar = h("header", { class: "bar" }), stage = h("section", { class: "stage nb", "aria-label": "Now" }), mini = h("div", { class: "mini", role: "group", "aria-label": "The clock that is running", hidden: true });
-    const wheel = L.Wheel({ items, busy, live: () => !stage.classList.contains("on"), say: (y) => y ? when(y.it) + ". " + A.title(y.it) : "Nothing is planned", open: (id) => { const y = wheel.list.find((x) => x.id === id); if (y) A.itemSheet(y.it); }, turned: () => { if (ctx) middle(); stage.classList.add("moving"); }, taken: () => tagsOff(), rested: () => { stage.classList.remove("moving"); light(); tags(); clearNumbers(); } });
-    const deep = h("div", { class: "deep" }, h("div", { class: "disc" }, wheel.el)), glow = h("div", { class: "glow", "aria-hidden": "true" }), peak = h("i", { class: "peak", "aria-hidden": "true" }), tagBox = h("div", { class: "tags" }), centre = h("div", { class: "centre" }), hour = h("div", { class: "hour", hidden: true });
+    const peak = h("div", { class: "peak" }), wheel = L.Wheel({ grip: peak, items, busy, live: () => !stage.classList.contains("on"), say: (y) => y ? when(y.it) + ". " + A.title(y.it) : "Nothing is planned", open: (id) => { const y = wheel.list.find((x) => x.id === id); if (y) A.itemSheet(y.it); }, turned: () => { if (ctx) middle(); stage.classList.add("moving"); }, taken: () => tagsOff(), rested: () => { stage.classList.remove("moving"); light(); tags(); clearNumbers(); } });
+    const deep = h("div", { class: "deep" }, h("div", { class: "disc" }, wheel.el)), glow = h("div", { class: "glow", "aria-hidden": "true" }), tagBox = h("div", { class: "tags" }), centre = h("div", { class: "centre" }), hour = h("div", { class: "hour", hidden: true });
     stage.append(deep, glow, peak, h("i", { class: "hoop", "aria-hidden": "true" }), tagBox, centre, hour); wheel.hands(stage);
     const root = h("div", { id: "day" }, sky, bar, stage), mount = () => { if (!root.isConnected) { document.body.insertBefore(root, $("#app")); document.body.append(mini); } };
 
@@ -126,7 +126,7 @@
     function draw(c) {
       ctx = c; mount(); root.hidden = false; const i = running(), today = c.view === "today", on = today && !!i && big && !pip; head(c.view, c.tabs); stage.hidden = !today; document.body.classList.toggle("hour-on", on); if (!i) big = true;
       if (today) { const dim = sizes(); stage.classList.toggle("on", on); if (first) { stage.classList.add("still"); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove("still"))); first = false; }
-        wheel.set({ dim, now: A.mins(), home: c.cur ? c.cur.id : "" }); middle(); if (on) { clockIn(i); tagsOff(); tagBox.replaceChildren(); } else { clearNumbers(); if (!hour.hidden) { hour.hidden = true; hour.replaceChildren(); box = null; } tags(); } centre.inert = on; wheel.el.tabIndex = on ? -1 : 0; if (wasOn !== on) wasOn = on; if (!on) guide(); }
+        wheel.set({ dim, now: A.mins(), home: c.cur ? c.cur.id : "" }); middle(); if (on) { clockIn(i); tagsOff(); tagBox.replaceChildren(); } else { clearNumbers(); if (!hour.hidden) { hour.hidden = true; hour.replaceChildren(); box = null; } tags(); } centre.inert = on; peak.tabIndex = on ? -1 : 0; if (wasOn !== on) wasOn = on; if (!on) guide(); }
       corner(i); if (pip && (!i || i.id !== pip.id)) pip.w.close(); light();
     }
     const hide = () => { mount(); root.hidden = false; bar.replaceChildren(); stage.hidden = true; mini.hidden = true; ctx = null; document.body.classList.remove("hour-on", "has-mini"); light(); };
