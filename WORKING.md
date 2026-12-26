@@ -38,7 +38,7 @@ More than one session edits this repository, sometimes in the same hour. The app
 - **The wheel tells the truth.** A petal stands at the hour the plan gave it. A task without an hour stands after the others and says "After this". A finished task is an open flower. On the clock each petal is a step of `stepsOf(it)`: half open from `S.ticks`, fully open from the answers in `S.run.got`, which `tick()` then uses instead of asking again.
 - **Every size and both looks.** 320 to 1440 wide, text from 15px, targets from 46px, contrast from 4.5 at every hour of the sky (`node tests/lotus.test.js`).
 - **Plain speech.** The student never has to know a command word.
-- **Changes without an AI.** Own tasks, busy hours, a rest day, another day and doubts are a few taps (`own.js`). An own task that is not done comes along to the next day, and its minutes come out of that day's plan.
+- **Changes without an AI.** Own tasks, busy hours, a rest day, another day and doubts are a few taps (`own.js`). An own task that was not done is asked about on the next three days (`left`), never moved by itself: her real plan had a pre-board revision and 180-minute tasks lying there. Its minutes come out of the day's plan. The same marks or the same task twice on one day are kept once (`mend`, `twice`).
 - **PDF is a file, never a page.** Pages inside Gemini cannot print, save or open windows on a phone. No prompt may ask for a Print button, `window.print` or `window.open`; Speak and Send to Cadence are real links. `tests/own.test.js` stops such a prompt.
 - **Works without an AI, without an account and without internet.**
 

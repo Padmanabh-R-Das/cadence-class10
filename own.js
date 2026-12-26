@@ -4,16 +4,25 @@
 (function (g) {
   "use strict";
   // ── rules, without a screen: tests/own.test.js reads them
-  /** A task of her own that was not done comes along to today, for two weeks. Before, it was gone the next morning */
-  function carry(S, today, P) {
-    let n = 0; const did = (id) => Object.values(S.done || {}).some((d) => d && d["x." + id]);
-    (S.extra || []).forEach((x) => { if (P.okD(x.d) && x.d < today && P.gap(x.first || x.d, today) <= 14 && !did(x.id)) { x.first = x.first || x.d; x.d = today; x.at = ""; n++; } }); return n;
+  const same = (a, b) => String(a).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim() === String(b).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  /** Tasks of her own from the last days that were never ticked. They used to be gone the next morning. She decides what becomes of
+   *  them: nothing is pulled into today by itself, and a task for a paper that is over is not asked about */
+  function open(S, today, P) {
+    const did = (id) => Object.values(S.done || {}).some((d) => d && d["x." + id]), papers = [1, 2].flatMap((n) => { const p = S["pb" + n] || {}; return Object.entries(p.d || {}); }).concat((S.subs || []).filter((x) => x.board || x.date).map((x) => [x.id, x.board || x.date]));
+    return (S.extra || []).filter((x) => P.okD(x.d) && x.d < today && P.gap(x.d, today) <= 3 && !x.drop && !did(x.id) && !papers.some(([id, d]) => id === x.sub && d && d >= x.d && d < today));
+  }
+  /** What arrived twice is kept once: the same marks on the same day, the same task on the same day. Returns how many went */
+  function mend(S) {
+    let n = 0; const seen = new Set(), did = (id) => Object.values(S.done || {}).some((d) => d && d["x." + id]);
+    (S.extra || []).forEach((x) => { if (x.first) { x.d = x.first; if (S.day) { S.day.items = (S.day.items || []).filter((i) => i.id !== "x." + x.id || x.d === S.day.d); S.day.sig = ""; } n++; } delete x.first; }); // one version of 26 December moved old tasks into today
+    const R = (S.res || []).filter((r) => { const k = JSON.stringify([r.d, r.sub, r.ch || "", r.test, +r.got, +r.of]); if (seen.has(k)) return false; seen.add(k); return true; }); if (R.length !== (S.res || []).length) { n += S.res.length - R.length; S.res = R; }
+    const E = []; (S.extra || []).forEach((x) => { const y = E.find((z) => z.d === x.d && z.sub === x.sub && same(z.t, x.t)); if (!y || did(x.id) || did(y.id)) E.push(x); else { y.min = Math.max(+y.min || 0, +x.min || 0); n++; } }); if (E.length !== (S.extra || []).length) S.extra = E; return n;
   }
   /** Until when a task may wait: the evening before the next paper of its subject */
   const latest = (S, it, today, P) => { const e = P.exams(S, today).filter((x) => x.d > today && (!it.sub || x.sub === it.sub)).map((x) => x.d).sort()[0]; return e ? P.add(e, -1) : P.add(today, 21); };
   /** Puts a task off until a day. Her own task moves; one of the plan is planned again from that day on */
   function wait(S, it, d) {
-    if (/^x\./.test(it.id)) { const x = (S.extra || []).find((y) => "x." + y.id === it.id); if (x) { x.d = d; x.first = ""; x.at = ""; } }
+    if (/^x\./.test(it.id)) { const x = (S.extra || []).find((y) => "x." + y.id === it.id); if (x) { x.d = d; x.at = ""; } }
     else { S.skip = S.skip || {}; (it.steps || []).forEach(([a, k]) => { S.skip[a ? a + "." + k : it.id] = d; }); if (it.mock || !it.steps) S.skip[it.id] = d; }
   }
   /** What is wrong with a time that is said to be busy, or "" */
@@ -61,8 +70,13 @@
       return card(h("div", { class: "row sp" }, h("h2", null, "My doubts" + (L.length ? " (" + L.length + ")" : "")), bt("Add", () => addDoubt(), "t", { "aria-label": "Write down a doubt" })), !L.length && s("Stuck, but no time now? Write it down here. Ask your teacher, or " + A.aiName() + ", later."),
         show.map((x) => h("div", { class: "mv dbt" }, h("span", null, h("span", { class: "nm" }, x.t), h("span", { class: "tm" }, said(x) + ", " + day(x.d))), h("div", { class: "row wrap" }, bt("Ask " + A.aiName(), () => A.ask(line(x), x), "t"), bt("It's clear now", () => { const p = snap(); x.ok = T(); A.save(); A.draw(); toast("Good. One less.", "Undo", () => A.back(p)); }, "t", { "aria-label": "It's clear now: " + x.t })))), short && L.length > 3 && bt("See all " + L.length, () => A.go("prac"), "t"));
     }
-    return { addTask, busy, move, addDoubt, doubts, line };
+    /** The card for what stayed open: today, tomorrow, or away with it */
+    function left() {
+      const L = open(S(), T(), P); if (!L.length) return null; const to = (x, d) => () => { const p = snap(); if (d) { x.d = d; x.at = ""; } else x.drop = 1; again(d ? "Moved to " + near(d) + "." : "Dropped.", p); };
+      return card(h("p", { class: "nm" }, L.length === 1 ? "One task of yours is still open" : L.length + " tasks of yours are still open"), L.map((x) => h("div", { class: "mv dbt" }, h("span", null, h("span", { class: "nm" }, x.t), h("span", { class: "tm" }, "for " + day(x.d) + ", " + dur(+x.min || 30))), h("div", { class: "row wrap" }, bt("Today", to(x, T()), "t", { "aria-label": "Today: " + x.t }), bt("Tomorrow", to(x, P.add(T(), 1)), "t", { "aria-label": "Tomorrow: " + x.t }), bt("I did it", () => A.did(x), "t", { "aria-label": "I did it: " + x.t }), bt("Drop it", to(x, ""), "t", { "aria-label": "Drop it: " + x.t })))));
+    }
+    return { left, addTask, busy, move, addDoubt, doubts, line };
   }
-  g.CAD_OWN = { carry, latest, wait, badTime, tidy, make };
+  g.CAD_OWN = { open, mend, same, latest, wait, badTime, tidy, make };
   if (typeof module === "object") module.exports = g.CAD_OWN;
 })(typeof window === "object" ? window : globalThis);
