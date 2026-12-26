@@ -39,6 +39,8 @@ More than one session edits this repository, sometimes in the same hour. The app
 - **Every size and both looks.** 320 to 1440 wide, text from 15px, targets from 46px, contrast from 4.5 at every hour of the sky (`node tests/lotus.test.js`).
 - **Plain speech.** The student never has to know a command word.
 - **Changes without an AI.** Own tasks, busy hours, a rest day, another day and doubts are a few taps (`own.js`). An own task that was not done is asked about on the next three days (`left`), never moved by itself: her real plan had a pre-board revision and 180-minute tasks lying there. Its minutes come out of the day's plan. The same marks or the same task twice on one day are kept once (`mend`, `twice`).
+- **One part at a time on a phone.** `byPart(page, [[key, name, nodes]])` in `app.js`, taken from the general Cadence: below 760 px a page shows one part under a switch that stays, on a laptop all of them. Long pages must not come back.
+- **One look.** What the AI makes looks like Cadence: `kit.js` holds the look (pond green, ivory for PDFs, Fraunces and Mukta, the subject colours of `app.css`). Change a colour in both places. Her lotus look stays; the grey and amber of the general Cadence is not for this app.
 - **PDF is a file, never a page.** Pages inside Gemini cannot print, save or open windows on a phone. No prompt may ask for a Print button, `window.print` or `window.open`; Speak and Send to Cadence are real links. `tests/own.test.js` stops such a prompt.
 - **Works without an AI, without an account and without internet.**
 
