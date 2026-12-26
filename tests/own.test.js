@@ -23,6 +23,8 @@ ok("end before start", O.badTime(P, t, "20:00", "17:00", t)); ok("yesterday", O.
 { // a tiny set, or one sent too early, never sends a chapter back
   const Q = mk({ rec: { ma1: { s: { P: t, L: t } } } }); A.score(Q, P.chapters(Q).find((c) => c.id === "ma1"), 0, 3, t); ok("small set keeps the steps", Q.rec.ma1.s.P === t && Q.rec.ma1.s.L === t && Q.rec.ma1.fix.length === 1 && Q.res.length === 1, Q.rec.ma1);
   const R = mk({ rec: { ma1: { s: { P: t } } } }); A.score(R, P.chapters(R).find((c) => c.id === "ma1"), 2, 10, t); ok("a real set still counts", !R.rec.ma1.s.P); }
+{ // a real answer of Gemini, 26 December
+  const Q = mk({ notDone: { ssg1: 1 } }), r = A.read(A.find("Updating your plan.\n\nCADENCE\nbusy,2026-12-29,18:00,21:00,Wedding\ntaught,ssg1\ntask,2026-12-30,30,General,1-page school project\n\nTell me more."), Q, t); r.good.forEach((x) => x.run(Q)); ok("everything was read", r.good.length === 3 && !r.bad.length, r.bad); ok("no General in the name", Q.extra[0].t === "1-page school project" && Q.extra[0].sub === "", Q.extra); ok("taught", !Q.notDone.ssg1); ok("busy", Q.busyOn[0].a === "18:00"); }
 ok("English unless asked", /LANGUAGE: English is the default, always/.test(K.setup) && !/Shuru karte/.test(K.setup));
 // A page inside Gemini can't print, save or open a window on a phone. No prompt may ask for it, and "PDF" always means a file
 const S = mk(), says = { setup: K.setup, gem: A.msg.gem(S), set: A.btn.set(S, "ma1"), mock: A.btn.mock(S, "ma"), fixer: A.btn.fixer(S, "ma"), ...Object.fromEntries(K.tools.map((x) => [x.id, x.prompt])) };
