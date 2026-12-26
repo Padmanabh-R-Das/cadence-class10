@@ -26,7 +26,7 @@
       L() {
         if (lit) add("read", "Read it once in the book, with a pencil", five(min * .4), { d: "Underline the lines you would quote." });
         ai("Get your lesson", "It teaches the chapter from zero, one part at a time.");
-        add("go", "Go through the lesson, notebook open", five(min * (lit ? .25 : .45)), { sub: parts, d: "Tick a part when you could explain it to a friend. Not clear? In the same chat say: “ye part samajh nahi aaya” and name it." });
+        add("go", "Go through the lesson, notebook open", five(min * (lit ? .25 : .45)), { sub: parts, d: "Tick a part when you could explain it to a friend. Not clear? In the same chat say: “I don't understand this part” and name it." });
         add("page", ma ? "Write one page of formulas" : lit ? "Write who, what happened, and why it matters" : "Write one page of main points", five(min * .15), { d: ma ? "Each formula, and what every letter in it means." : "Your own words, no copying." });
         num ? add("try", "Solve one question of each part, lesson closed", five(min * .25), { d: D.b ? "NCERT: " + D.b + "." : "From the solved examples in the book. Cover the answer first." }) : add("try", "Close everything and say your page aloud", five(min * .15), { d: "Where you stop is the part to read once more." });
         say = (tool === "LESSON" ? "LESSON: " : "REVISION SHEET: ") + su + at + "." + only + (e.again ? " The last time it did not become clear: explain it in a new way, with other examples." : "") + (parts.length > 1 && one ? " Teach these parts one after another: " + parts.join("; ") + "." : "") + mine + end;

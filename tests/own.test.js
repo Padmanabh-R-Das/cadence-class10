@@ -20,6 +20,10 @@ const t = "2026-12-28", mins = (d) => d.items.filter((i) => i.tool !== "PAPER").
   const S = mk(), it = P.build(S, t).days[0].items.find((i) => i.steps), to = P.add(t, 3); O.wait(S, it, to); const D = P.build(S, t).days, k = JSON.stringify(it.steps[0]); D.filter((d) => d.d < to).forEach((d) => ok("it waits", !d.items.some((i) => (i.steps || []).some((x) => JSON.stringify(x) === k)), d.d));
   ok("not past the paper", O.latest(S, { sub: "ma" }, t, P) < P.exams(S, t).find((e) => e.sub === "ma").d); }
 ok("end before start", O.badTime(P, t, "20:00", "17:00", t)); ok("yesterday", O.badTime(P, "2026-12-27", "17:00", "20:00", t)); ok("good time", O.badTime(P, t, "17:00", "20:00", t) === "");
+{ // a tiny set, or one sent too early, never sends a chapter back
+  const Q = mk({ rec: { ma1: { s: { P: t, L: t } } } }); A.score(Q, P.chapters(Q).find((c) => c.id === "ma1"), 0, 3, t); ok("small set keeps the steps", Q.rec.ma1.s.P === t && Q.rec.ma1.s.L === t && Q.rec.ma1.fix.length === 1 && Q.res.length === 1, Q.rec.ma1);
+  const R = mk({ rec: { ma1: { s: { P: t } } } }); A.score(R, P.chapters(R).find((c) => c.id === "ma1"), 2, 10, t); ok("a real set still counts", !R.rec.ma1.s.P); }
+ok("English unless asked", /LANGUAGE: English is the default, always/.test(K.setup) && !/Shuru karte/.test(K.setup));
 // A page inside Gemini can't print, save or open a window on a phone. No prompt may ask for it, and "PDF" always means a file
 const S = mk(), says = { setup: K.setup, gem: A.msg.gem(S), set: A.btn.set(S, "ma1"), mock: A.btn.mock(S, "ma"), fixer: A.btn.fixer(S, "ma"), ...Object.fromEntries(K.tools.map((x) => [x.id, x.prompt])) };
 for (const [n, p] of Object.entries(says)) { ok(n + " opens no window", !/window\.open\(/.test(p) && !/window\.print\(/.test(p)); ok(n + " asks for no print button", !/(?:Add a|, a) Print button/i.test(p)); }

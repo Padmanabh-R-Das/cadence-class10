@@ -85,7 +85,8 @@
   }
   // a test of one chapter: under 60% it is learnt again, up to 80% it gets one more round, above that it is exam-ready
   function score(S, c, got, of, today) {
-    if (twice(S, today, c.sub, "set", got, of, c.id)) return; const p = got / of, r = (S.rec[c.id] = S.rec[c.id] || { s: {} }); r.s = r.s || {}; r.score = { d: today, got, of }; r.tries = (r.tries || 0) + 1; S.res.push({ d: today, sub: c.sub, ch: c.id, test: "set", got, of });
+    if (twice(S, today, c.sub, "set", got, of, c.id)) return; const small = of < 5, p = got / of, r = (S.rec[c.id] = S.rec[c.id] || { s: {} }); r.s = r.s || {}; r.score = { d: today, got, of }; r.tries = (r.tries || 0) + 1; S.res.push({ d: today, sub: c.sub, ch: c.id, test: "set", got, of });
+    if (small) { if (p < .6) addFix(S, c, "PRACTICE SET", 20, "a short set gave " + got + " of " + of, today); return; } // three or four questions are too few to send a chapter back, or to call it ready
     if (p < .6) { S.lvl[c.id] = "weak"; delete r.s.P; delete r.s.T; if (p < .4) delete r.s.L; r.ready = ""; r.hold = P.add(today, 1); }
     else if (p < .8) { delete r.s.T; r.ready = ""; r.hold = P.add(today, 3); addFix(S, c, "PRACTICE SET", 25, "your test gave " + got + " of " + of, today); if (P.levelOf(S, c) === "strong") S.lvl[c.id] = "ok"; }
     else { r.ready = today; r.s.P = r.s.P || today; r.s.T = today; if (p >= .9) S.lvl[c.id] = "strong"; else if (P.levelOf(S, c) === "weak") S.lvl[c.id] = "ok"; }
@@ -100,7 +101,7 @@
   // Tested in Gemini on 22 Dec 2026: replies that carry a long personal link come back empty, so no message asks for a link.
   // A copied block works in the chat and on Canvas pages.
   const WHY = "concept, slip, keyword, diagram, time or skipped";
-  const COPY = " Fill in my real marks from this page and update the box whenever they change. Make the copy work inside Canvas: select the text box and use document.execCommand('copy') if the clipboard is blocked.";
+  const COPY = " Fill in my real marks from this page and update the box whenever they change. Show the box, the link and the copy button only after I have answered the last question or tapped Finish, never while I am still working: half a set would count as a bad test. Make the copy work inside Canvas: select the text box and use document.execCommand('copy') if the clipboard is blocked.";
   const BOX = "show a small text box and one big link that looks like a button, Send to Cadence: a real <a target=\"_blank\"> whose href is always \"https://padmanabh-r-das.github.io/cadence-class10/#do/\" + encodeURI(the lines after the first, joined with /), set again whenever the marks change. No window.open and no click handler on it, because phones block that. Under it put a small Copy for Cadence button that copies the box. The box has one item per line: first the word CADENCE, then ";
   const btn = {
     set: (S, code) => "COPY FOR CADENCE. Cadence is my study planner. Under the final score card " + BOX + "score," + code + ",GOT,OUT_OF." + COPY,
