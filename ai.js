@@ -99,7 +99,7 @@
   // A copied block works in the chat and on Canvas pages.
   const WHY = "concept, slip, keyword, diagram, time or skipped";
   const COPY = " Fill in my real marks from this page and update the box whenever they change. Make the copy work inside Canvas: select the text box and use document.execCommand('copy') if the clipboard is blocked.";
-  const BOX = "show a small text box and one big button, Send to Cadence, that calls window.open(\"https://padmanabh-r-das.github.io/cadence-class10/#do/\" + encodeURI(the lines after the first, joined with /), \"_blank\"). Under it put a small Copy for Cadence button that copies the box. The box has one item per line: first the word CADENCE, then ";
+  const BOX = "show a small text box and one big link that looks like a button, Send to Cadence: a real <a target=\"_blank\"> whose href is always \"https://padmanabh-r-das.github.io/cadence-class10/#do/\" + encodeURI(the lines after the first, joined with /), set again whenever the marks change. No window.open and no click handler on it, because phones block that. Under it put a small Copy for Cadence button that copies the box. The box has one item per line: first the word CADENCE, then ";
   const btn = {
     set: (S, code) => "COPY FOR CADENCE. Cadence is my study planner. Under the final score card " + BOX + "score," + code + ",GOT,OUT_OF." + COPY,
     mock: (S, id) => "COPY FOR CADENCE. Cadence is my study planner. On the final score card, for each chapter where I lost marks, let me tap why: " + WHY + ". Nothing is chosen until I tap; write concept if I don't. Under it " + BOX + "result," + (id || "SUBJECT") + ",mock,GOT,OUT_OF and then, for each of those chapters, lost,CHAPTER,MARKS_LOST,WHY." + COPY + " Chapter codes: " + codes(S, id ? [id] : null),

@@ -87,7 +87,7 @@ form.row .bt{flex:none}.row .bt{overflow-wrap:normal}svg.ch{display:block;max-wi
 a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .seg{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--s3);gap:2px}.seg i{display:block}.key{display:flex;flex-wrap:wrap;gap:4px 16px}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:12px;height:12px;border-radius:80% 0 80% 0}
 .say{font-size:19px;line-height:1.6;max-height:38vh;overflow:auto;padding:14px 16px;border-radius:14px;background:var(--s2);overflow-wrap:anywhere}
-.mv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--b)}.mv>span{display:grid;gap:2px;min-width:0}.mv .bt{flex:none}.cq{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--b)}.cq .row{margin-top:4px}
+.mv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--b)}.mv>span{display:grid;gap:2px;min-width:0}.mv .bt{flex:none}.mv.dbt{flex-direction:column;align-items:stretch;gap:2px}.cq{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--b)}.cq .row{margin-top:4px}
 /* ── the week as her mark: seven petals, as long as the hours ── */
 .wk7{display:grid;grid-template-columns:minmax(0,330px);justify-content:center;gap:12px}.wk7 svg{width:100%;height:auto;display:block}.wk7 text{font:600 15px Mukta,sans-serif;fill:var(--t2)}.wk7 .hv{fill:var(--t1);font-weight:700}
 /* ── quick questions ── */

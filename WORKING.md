@@ -18,6 +18,7 @@ More than one session edits this repository, sometimes in the same hour. The app
 | `data.js`, `detail.js` | Syllabus, exam dates, topics, NCERT exercises, what CBSE's sample paper asks |
 | `plan.js` | The brain: which task on which day. No text of the screen, no DOM |
 | `steps.js` | The steps that finish one task, and the message for the AI. No DOM |
+| `own.js` | What a student changes by hand: own tasks, busy hours, rest days, another day for a task, doubts. Rules first, then the sheets |
 | `check.js`, `q/` | Quick questions that show what stayed after a task |
 | `kit.js` | The AI prompts and the text of the Board Prep Gem |
 | `ai.js` | Reads the CADENCE commands that come back from an AI |
@@ -37,10 +38,13 @@ More than one session edits this repository, sometimes in the same hour. The app
 - **The wheel tells the truth.** A petal stands at the hour the plan gave it. A task without an hour stands after the others and says "After this". A finished task is an open flower. On the clock each petal is a step of `stepsOf(it)`: half open from `S.ticks`, fully open from the answers in `S.run.got`, which `tick()` then uses instead of asking again.
 - **Every size and both looks.** 320 to 1440 wide, text from 15px, targets from 46px, contrast from 4.5 at every hour of the sky (`node tests/lotus.test.js`).
 - **Plain speech.** The student never has to know a command word.
+- **Changes without an AI.** Own tasks, busy hours, a rest day, another day and doubts are a few taps (`own.js`). An own task that is not done comes along to the next day, and its minutes come out of that day's plan.
+- **PDF is a file, never a page.** Pages inside Gemini cannot print, save or open windows on a phone. No prompt may ask for a Print button, `window.print` or `window.open`; Speak and Send to Cadence are real links. `tests/own.test.js` stops such a prompt.
 - **Works without an AI, without an account and without internet.**
 
 ## Facts found by testing (25 Dec 2026)
 
 - Gemini has no link that types a message in: `?q=`, `?prompt=`, `?query=`, `?text=` and `prompt_text` were all ignored, in a Gem and in a normal chat. So: copy, open, paste. ChatGPT and Claude do take `?q=`.
 - A Gem link needs `?authuser=EMAIL` when a browser is signed in to several Google accounts, or it opens in the wrong one.
+- (26 Dec) On her phone a page in Canvas said "popup blocked" for `window.open`, and `window.print` did nothing. Asked for a PDF file, Gemini writes a document whose own Export menu has PDF, and that downloads.
 - Pages inside Gemini's Canvas have no voice. They hand their words to `#say=`.
