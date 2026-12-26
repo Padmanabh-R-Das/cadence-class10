@@ -49,4 +49,5 @@ More than one session edits this repository, sometimes in the same hour. The app
 - Gemini has no link that types a message in: `?q=`, `?prompt=`, `?query=`, `?text=` and `prompt_text` were all ignored, in a Gem and in a normal chat. So: copy, open, paste. ChatGPT and Claude do take `?q=`.
 - A Gem link needs `?authuser=EMAIL` when a browser is signed in to several Google accounts, or it opens in the wrong one.
 - (26 Dec) On her phone a page in Canvas said "popup blocked" for `window.open`, and `window.print` did nothing. Asked for a PDF file, Gemini writes a document whose own Export menu has PDF, and that downloads.
+- (26 Dec) Asked for a few questions in plain words, Gemini answered with its own quiz card, which can't send marks. The Gem's text now forbids those cards.
 - Pages inside Gemini's Canvas have no voice. They hand their words to `#say=`.
