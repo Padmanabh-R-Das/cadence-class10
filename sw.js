@@ -1,5 +1,5 @@
 // Works offline: every file is kept on the phone, and refreshed quietly when there is internet.
-const V = "cadence-10-2026-12-25-30", QV = "cadence10-questions-1", // the questions are large and change seldom: a store of their own, renewed only when its number changes
+const V = "cadence-10-2026-12-26-31", QV = "cadence10-questions-1", // the questions are large and change seldom: a store of their own, renewed only when its number changes
   FILES = ["./", "index.html", "app.css", "data.js", "detail.js", "plan.js", "kit.js", "ai.js", "speak.js", "check.js", "steps.js", "lotus.js", "day.js", "sync.js", "app.js", "manifest.webmanifest", "privacy.html", "fonts/fraunces-700.woff2", "fonts/mukta-400.woff2", "fonts/mukta-600.woff2", "fonts/mukta-700.woff2", "fonts/mukta-hi-400.woff2", "fonts/mukta-hi-600.woff2", "fonts/mukta-hi-700.woff2", "icons/logo.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-mask-512.png"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(V).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" }))))); });
 // a page still showing the old version is opened again on the new one; everything typed is saved already

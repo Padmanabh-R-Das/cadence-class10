@@ -30,6 +30,7 @@ More than one session edits this repository, sometimes in the same hour. The app
 ## What must stay when the screens are redesigned or the brain is replaced
 
 - **Steps on every task.** `stepsOf(it)` gives the list, `stepsDrop(it)` draws it as a drop-down, `stepsBox(it)` inside a sheet. Ticks live in `S.ticks[task id][step id]` and sync like the rest. The step in the AI copies `say` and opens the student's own Gem (`ai()[1]`), and offers the full prompt (`wholeMsg`) when no Gem is set up. A new kind of task (a new `stage` in `plan.js`) needs its steps in `steps.js`; the test fails until it has them.
+- **The message for the AI on the task itself.** `askAI(it)` in `app.js` draws "Ask Gemini" (or the student's own AI) in today's list, in the middle of the wheel, on the clock and in the sheet of a task. One tap copies the message and opens the student's Gem. It must never again be only inside the steps: it was asked for so that starting takes one tap.
 - **Questions after a task.** `quiz()` and `shown()` in `app.js`: what the student can do decides, not the minutes. What went wrong lands in `S.mist`, and `steps.js` puts it into the next message for the AI.
 - **Marks that arrive finish their task.** `closes()` in `app.js`: a `score` or `result` from an AI page ticks the practice, test or paper it came from.
 - **Links that come in:** `#do/` commands, `#say=` words to read aloud, `#gem=ID` or `#gem=ID&as=EMAIL` the student's own Gem.
