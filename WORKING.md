@@ -55,4 +55,6 @@ More than one session edits this repository, sometimes in the same hour. The app
 - (26 Dec) Asked for a few questions in plain words, Gemini answered with its own quiz card, which can't send marks. The Gem's text now forbids those cards.
 - (27 Dec) The Gem's Default tool Canvas does not switch Canvas on, and no instruction in the Gem does. The message has to say it. "Open this in Canvas." failed 1 of 3 times; "Open this in Canvas and build an interactive HTML page for me." worked 4 of 4. `A.page()` in `ai.js` puts it before page jobs, never before talk. Without it the Gem does the job in the chat.
 - (27 Dec) The PDF notes are in HER OWN style, which she wrote herself: blackboard, calligraphic headings, bullets only, flowcharts, Venn diagrams, tables, exam questions. Don't change it unless she asks. The same LOOK text stands three times in `kit.js` (setup, PDF, WRAP UP): change all three.
+- (27 Dec) Two faults seen in blackboard notes: "black from edge to edge" made one page-sized box and lost every page after the first; a <sub> tag inside an SVG broke the drawing. The LOOK text forbids both.
+- (27 Dec) With the Canvas chip on, "make a PDF" gives code (she reported it). Chip off, the same chat gives a document with Export, PDF.
 - Pages inside Gemini's Canvas have no voice. They hand their words to `#say=`.
