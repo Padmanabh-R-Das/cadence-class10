@@ -53,4 +53,5 @@ More than one session edits this repository, sometimes in the same hour. The app
 - A Gem link needs `?authuser=EMAIL` when a browser is signed in to several Google accounts, or it opens in the wrong one.
 - (26 Dec) On her phone a page in Canvas said "popup blocked" for `window.open`, and `window.print` did nothing. Asked for a PDF file, Gemini writes a document whose own Export menu has PDF, and that downloads.
 - (26 Dec) Asked for a few questions in plain words, Gemini answered with its own quiz card, which can't send marks. The Gem's text now forbids those cards.
+- (27 Dec) The Gem's Default tool Canvas does not switch Canvas on, and no instruction in the Gem does. The message has to say it. "Open this in Canvas." failed 1 of 3 times; "Open this in Canvas and build an interactive HTML page for me." worked 4 of 4. `A.page()` in `ai.js` puts it before page jobs, never before talk. Without it the Gem does the job in the chat.
 - Pages inside Gemini's Canvas have no voice. They hand their words to `#say=`.
