@@ -25,10 +25,13 @@ ok("end before start", O.badTime(P, t, "20:00", "17:00", t)); ok("yesterday", O.
   const R = mk({ rec: { ma1: { s: { P: t } } } }); A.score(R, P.chapters(R).find((c) => c.id === "ma1"), 2, 10, t); ok("a real set still counts", !R.rec.ma1.s.P); }
 { // a real answer of Gemini, 26 December
   const Q = mk({ notDone: { ssg1: 1 } }), r = A.read(A.find("Updating your plan.\n\nCADENCE\nbusy,2026-12-29,18:00,21:00,Wedding\ntaught,ssg1\ntask,2026-12-30,30,General,1-page school project\n\nTell me more."), Q, t); r.good.forEach((x) => x.run(Q)); ok("everything was read", r.good.length === 3 && !r.bad.length, r.bad); ok("no General in the name", Q.extra[0].t === "1-page school project" && Q.extra[0].sub === "", Q.extra); ok("taught", !Q.notDone.ssg1); ok("busy", Q.busyOn[0].a === "18:00"); }
+ok("the Gem knows the patterns", /PAPER PATTERNS 2026-27/.test(K.setup) && /38 questions, 18 MCQ/.test(K.setup));
+ok("one plan only", /never build a second plan/.test(A.msg.gem(mk())) && !/before Pre-board 1/.test(K.tools.find((x) => x.id === "STUDY PLAN").prompt));
+["PRACTICE SET", "MOCK PAPER"].forEach((n) => ok(n + " keeps time and marks", /Date\.now\(\)/.test(K.tools.find((x) => x.id === n).prompt) && /localStorage/.test(K.tools.find((x) => x.id === n).prompt))); ok("no drawn map of India", K.tools.every((x) => !/use an outline map/.test(x.prompt))); K.tools.forEach((x) => ok(x.id + " asks for no red keywords", !/keyword in red|bold red/.test(x.prompt)));
 ok("English unless asked", /LANGUAGE: English is the default, always/.test(K.setup) && !/Shuru karte/.test(K.setup));
 // A page inside Gemini can't print, save or open a window on a phone. No prompt may ask for it, and "PDF" always means a file
 const S = mk(), says = { setup: K.setup, gem: A.msg.gem(S), set: A.btn.set(S, "ma1"), mock: A.btn.mock(S, "ma"), fixer: A.btn.fixer(S, "ma"), ...Object.fromEntries(K.tools.map((x) => [x.id, x.prompt])) };
 for (const [n, p] of Object.entries(says)) { ok(n + " opens no window", !/window\.open\(/.test(p) && !/window\.print\(/.test(p)); ok(n + " asks for no print button", !/(?:Add a|, a) Print button/i.test(p)); }
 ok("the Gem knows PDF", /= PDF\. This beats every other job/.test(K.setup) && K.tools.some((x) => x.id === "PDF")); ["setup", "SOLVER", "LESSON"].forEach((n) => ok(n + " has a real Speak link", says[n].includes('<a id="sayL" href="#"') && says[n].includes("encodeURIComponent(o)")));
-ok("the Gem's block is not too long", (K.setup + A.msg.gem(S)).length < 20000, (K.setup + A.msg.gem(S)).length);
+ok("the Gem's block is not too long", (K.setup + A.msg.gem(S)).length < 21500, (K.setup + A.msg.gem(S)).length);
 console.log(bad ? bad + " problems" : "all good"); process.exit(bad ? 1 : 0);
